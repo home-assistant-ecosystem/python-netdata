@@ -62,12 +62,14 @@ class Netdata(object):
             )
 
         if response.status_code == httpx.codes.OK:
-            _LOGGER.debug(response.json())
             try:
-                return response.json()
+                data = response.json()
             except TypeError:
                 _LOGGER.error("Can not load data from Netdata")
                 raise exceptions.NetdataError("Unable to get the data from Netdata")
+
+            _LOGGER.debug("%s", data)
+            return data
 
     async def get_chart(self, resource):
         """Get the details about a chart."""
